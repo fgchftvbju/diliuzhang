@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matplotlib 坐标轴定制 - 交互式可视化</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <header class="text-center py-4">
+            <h1>Matplotlib 坐标轴定制练习</h1>
+            <p class="lead">交互式数据可视化展示</p>
+        </header>
+
+        <!-- 导航标签 -->
+        <ul class="nav nav-tabs" id="chartTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="stock-tab" data-bs-toggle="tab" data-bs-target="#stock" type="button" role="tab">股票价格走势</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="sales-tab" data-bs-toggle="tab" data-bs-target="#sales" type="button" role="tab">月度销量分析</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="programming-tab" data-bs-toggle="tab" data-bs-target="#programming" type="button" role="tab">编程语言投票</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="quadratic-tab" data-bs-toggle="tab" data-bs-target="#quadratic" type="button" role="tab">二次函数</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="tangent-tab" data-bs-toggle="tab" data-bs-target="#tangent" type="button" role="tab">正切函数</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="chartTabContent">
+            <!-- 练习1：股票价格走势 -->
+            <div class="tab-pane fade show active" id="stock" role="tabpanel">
+                <div class="chart-container">
+                    <canvas id="stockChart"></canvas>
+                </div>
+                <div class="data-panel">
+                    <h5>数据面板 - 股票价格</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="stockMultiplier">价格倍数：</label>
+                            <input type="range" id="stockMultiplier" class="form-range" min="0.5" max="2" step="0.1" value="1">
+                            <span id="stockMultiplierValue">1.0</span>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="stockVolatility">波动性：</label>
+                            <input type="range" id="stockVolatility" class="form-range" min="0" max="50" step="5" value="0">
+                            <span id="stockVolatilityValue">0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-3" onclick="updateStockChart()">更新图表</button>
+                </div>
+            </div>
+
+            <!-- 练习2：月度销量分析 -->
+            <div class="tab-pane fade" id="sales" role="tabpanel">
+                <div class="sales-charts-container">
+                    <div class="main-chart">
+                        <canvas id="salesMainChart"></canvas>
+                    </div>
+                    <div class="inset-chart">
+                        <canvas id="salesInsetChart"></canvas>
+                    </div>
+                </div>
+                <div class="data-panel">
+                    <h5>数据面板 - 月度销量数据</h5>
+                    <div class="row" id="salesInputs">
+                        <!-- 动态生成月份输入框 -->
+                    </div>
+                    <button class="btn btn-primary mt-3" onclick="updateSalesCharts()">更新图表</button>
+                </div>
+            </div>
+
+            <!-- 练习3：编程语言投票 -->
+            <div class="tab-pane fade" id="programming" role="tabpanel">
+                <div class="chart-container">
+                    <canvas id="programmingChart"></canvas>
+                </div>
+                <div class="data-panel">
+                    <h5>数据面板 - 编程语言得票数</h5>
+                    <div class="row" id="programmingInputs">
+                        <!-- 动态生成输入框 -->
+                    </div>
+                    <button class="btn btn-primary mt-3" onclick="updateProgrammingChart()">更新图表</button>
+                </div>
+            </div>
+
+            <!-- 练习4：二次函数 -->
+            <div class="tab-pane fade" id="quadratic" role="tabpanel">
+                <div class="chart-container">
+                    <canvas id="quadraticChart"></canvas>
+                </div>
+                <div class="data-panel">
+                    <h5>数据面板 - 二次函数参数</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="quadraticA">系数 a：</label>
+                            <input type="number" id="quadraticA" class="form-control" value="1" step="0.1">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="quadraticB">系数 b：</label>
+                            <input type="number" id="quadraticB" class="form-control" value="0" step="0.1">
+                        </div>
+                        <div class="col-md-4">
+                            <label for="quadraticC">系数 c：</label>
+                            <input type="number" id="quadraticC" class="form-control" value="0" step="0.1">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-3" onclick="updateQuadraticChart()">更新图表</button>
+                </div>
+            </div>
+
+            <!-- 练习5：正切函数 -->
+            <div class="tab-pane fade" id="tangent" role="tabpanel">
+                <div class="chart-container">
+                    <canvas id="tangentChart"></canvas>
+                </div>
+                <div class="data-panel">
+                    <h5>数据面板 - 正切函数参数</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="tangentFreq">频率：</label>
+                            <input type="range" id="tangentFreq" class="form-range" min="0.5" max="3" step="0.1" value="1">
+                            <span id="tangentFreqValue">1.0</span>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="tangentAmp">振幅：</label>
+                            <input type="range" id="tangentAmp" class="form-range" min="0.5" max="2" step="0.1" value="1">
+                            <span id="tangentAmpValue">1.0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-3" onclick="updateTangentChart()">更新图表</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
